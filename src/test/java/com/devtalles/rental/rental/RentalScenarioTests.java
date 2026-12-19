@@ -225,6 +225,84 @@ class RentalScenarioTests {
 		assertThat(rentalRepository.count()).isEqualTo(1);
 	}
 
+	@Test
+	@DisplayName("E9: Rechazar un alquiler sin el nombre del cliente responde 400")
+	void rentingWithoutCustomerNameReturns400() throws Exception {
+		createEquipment(EQUIPMENT_REQUEST)
+			.andExpect(status().isCreated());
+		LocalDate startDate = LocalDate.now().plusDays(1);
+		LocalDate endDate = startDate.plusDays(2);
+		String request = """
+			{
+				"equipmentId": 1,
+				"customerName": "",
+				"customerDocument": "30123456",
+				"startDate": "%s",
+				"endDate": "%s"
+			}
+			""".formatted(startDate, endDate);
+
+		createRental(request)
+			.andExpect(status().isBadRequest())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+			.andExpect(jsonPath("$.detail").value("La solicitud contiene datos inválidos"))
+			.andExpect(jsonPath("$.errors.customerName").isNotEmpty());
+
+		assertThat(rentalRepository.count()).isZero();
+	}
+
+	@Test
+	@DisplayName("E10: Rechazar un alquiler sin el documento del cliente responde 400")
+	void rentingWithoutCustomerDocumentReturns400() throws Exception {
+		createEquipment(EQUIPMENT_REQUEST)
+			.andExpect(status().isCreated());
+		LocalDate startDate = LocalDate.now().plusDays(1);
+		LocalDate endDate = startDate.plusDays(2);
+		String request = """
+			{
+				"equipmentId": 1,
+				"customerName": "Ana Torres",
+				"customerDocument": "",
+				"startDate": "%s",
+				"endDate": "%s"
+			}
+			""".formatted(startDate, endDate);
+
+		createRental(request)
+			.andExpect(status().isBadRequest())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+			.andExpect(jsonPath("$.detail").value("La solicitud contiene datos inválidos"))
+			.andExpect(jsonPath("$.errors.customerDocument").isNotEmpty());
+
+		assertThat(rentalRepository.count()).isZero();
+	}
+
+	@Test
+	@DisplayName("E11: Rechazar un documento demasiado largo responde 400")
+	void rentingWithTooLongCustomerDocumentReturns400() throws Exception {
+		createEquipment(EQUIPMENT_REQUEST)
+			.andExpect(status().isCreated());
+		LocalDate startDate = LocalDate.now().plusDays(1);
+		LocalDate endDate = startDate.plusDays(2);
+		String request = """
+			{
+				"equipmentId": 1,
+				"customerName": "Ana Torres",
+				"customerDocument": "123456789012345678901",
+				"startDate": "%s",
+				"endDate": "%s"
+			}
+			""".formatted(startDate, endDate);
+
+		createRental(request)
+			.andExpect(status().isBadRequest())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
+			.andExpect(jsonPath("$.detail").value("La solicitud contiene datos inválidos"))
+			.andExpect(jsonPath("$.errors.customerDocument").isNotEmpty());
+
+		assertThat(rentalRepository.count()).isZero();
+	}
+
 	private ResultActions createEquipment(String request) throws Exception {
 		return mockMvc.perform(post("/api/v1/equipment")
 			.with(adminToken())

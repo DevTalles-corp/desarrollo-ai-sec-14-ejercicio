@@ -12,7 +12,7 @@ status: approved
 - Tests: E8 en RentalScenarioTests
 - Skills: clean-code, dto-mapping, testing
 
-### [ ] T2: Validar el nombre y el documento del cliente en los alquileres nuevos.
+### [x] T2: Validar el nombre y el documento del cliente en los alquileres nuevos.
 - Cubre: E9, E10, E11
 - Tests: E9, E10, E11 en RentalScenarioTests
 - Skills: clean-code, dto-mapping, testing

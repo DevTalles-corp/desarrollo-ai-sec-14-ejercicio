@@ -253,6 +253,8 @@ class SecurityScenarioTests {
 		return """
 			{
 				"equipmentId": %d,
+				"customerName": "Ana Torres",
+				"customerDocument": "30123456",
 				"startDate": "%s",
 				"endDate": "%s"
 			}
