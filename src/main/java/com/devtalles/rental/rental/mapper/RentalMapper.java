@@ -14,6 +14,8 @@ public class RentalMapper {
 	public Rental toEntity(RentalRequest request, PricingMode pricingMode, BigDecimal amount) {
 		Rental rental = new Rental();
 		rental.setEquipmentId(request.equipmentId());
+		rental.setCustomerName(request.customerName());
+		rental.setCustomerDocument(request.customerDocument());
 		rental.setStartDate(request.startDate());
 		rental.setEndDate(request.endDate());
 		rental.setPricingMode(pricingMode);
@@ -25,6 +27,8 @@ public class RentalMapper {
 		return new RentalResponse(
 			rental.getId(),
 			rental.getEquipmentId(),
+			rental.getCustomerName(),
+			rental.getCustomerDocument(),
 			rental.getStartDate(),
 			rental.getEndDate(),
 			rental.getPricingMode(),

@@ -10,6 +10,10 @@ public record RentalRequest(
 	@NotNull(message = "no debe ser nulo")
 	Long equipmentId,
 
+	String customerName,
+
+	String customerDocument,
+
 	@NotNull(message = "no debe ser nula")
 	@FutureOrPresent(message = "no puede ser anterior a hoy")
 	LocalDate startDate,

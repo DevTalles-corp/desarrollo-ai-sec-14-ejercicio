@@ -47,6 +47,8 @@ class RentalScenarioTests {
 			"dailyRate": 100
 		}
 		""";
+	private static final String CUSTOMER_NAME = "Ana Torres";
+	private static final String CUSTOMER_DOCUMENT = "30123456";
 
 	@Autowired
 	private MockMvc mockMvc;
@@ -200,6 +202,29 @@ class RentalScenarioTests {
 		assertThat(rentalRepository.count()).isZero();
 	}
 
+	@Test
+	@DisplayName("E8: Registrar el cliente del alquiler responde 201")
+	void registeringRentalCustomerReturns201() throws Exception {
+		createEquipment(EQUIPMENT_REQUEST)
+			.andExpect(status().isCreated());
+		LocalDate startDate = LocalDate.now().plusDays(1);
+		LocalDate endDate = startDate.plusDays(2);
+
+		createRental(rentalRequest(1L, startDate, endDate))
+			.andExpect(status().isCreated())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+			.andExpect(jsonPath("$.id").isNumber())
+			.andExpect(jsonPath("$.equipmentId").value(1))
+			.andExpect(jsonPath("$.customerName").value(CUSTOMER_NAME))
+			.andExpect(jsonPath("$.customerDocument").value(CUSTOMER_DOCUMENT))
+			.andExpect(jsonPath("$.startDate").value(startDate.toString()))
+			.andExpect(jsonPath("$.endDate").value(endDate.toString()))
+			.andExpect(jsonPath("$.pricingMode").value("DAILY"))
+			.andExpect(jsonPath("$.amount").value(300));
+
+		assertThat(rentalRepository.count()).isEqualTo(1);
+	}
+
 	private ResultActions createEquipment(String request) throws Exception {
 		return mockMvc.perform(post("/api/v1/equipment")
 			.with(adminToken())
@@ -222,9 +247,11 @@ class RentalScenarioTests {
 		return """
 			{
 				"equipmentId": %d,
+				"customerName": "%s",
+				"customerDocument": "%s",
 				"startDate": "%s",
 				"endDate": "%s"
 			}
-			""".formatted(equipmentId, startDate, endDate);
+			""".formatted(equipmentId, CUSTOMER_NAME, CUSTOMER_DOCUMENT, startDate, endDate);
 	}
 }

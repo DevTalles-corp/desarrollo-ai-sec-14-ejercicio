@@ -8,6 +8,8 @@ import java.time.LocalDate;
 public record RentalResponse(
 	Long id,
 	Long equipmentId,
+	String customerName,
+	String customerDocument,
 	LocalDate startDate,
 	LocalDate endDate,
 	PricingMode pricingMode,

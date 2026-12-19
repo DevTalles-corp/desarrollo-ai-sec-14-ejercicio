@@ -23,6 +23,12 @@ public class Rental {
 	@Column(name = "equipment_id", nullable = false)
 	private Long equipmentId;
 
+	@Column(name = "customer_name", length = 100)
+	private String customerName;
+
+	@Column(name = "customer_document", length = 20)
+	private String customerDocument;
+
 	@Column(name = "start_date", nullable = false)
 	private LocalDate startDate;
 
@@ -49,6 +55,22 @@ public class Rental {
 
 	public void setEquipmentId(Long equipmentId) {
 		this.equipmentId = equipmentId;
+	}
+
+	public String getCustomerName() {
+		return customerName;
+	}
+
+	public void setCustomerName(String customerName) {
+		this.customerName = customerName;
+	}
+
+	public String getCustomerDocument() {
+		return customerDocument;
+	}
+
+	public void setCustomerDocument(String customerDocument) {
+		this.customerDocument = customerDocument;
 	}
 
 	public LocalDate getStartDate() {
